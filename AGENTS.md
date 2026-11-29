@@ -14,7 +14,7 @@ Claude・Codex・Gemini・Copilot など、どの AI でも、人でも、ここ
 ## push する前の確認
 
 ```bash
-cd qa && npm ci && cd ..
+bash scripts/setup.sh   # 最初に一度（何度でもよい）。Node.js（.nvmrc）・qa の依存・ブラウザを確かめて入れる。クラウドセッションは .claude/settings.json が自動で呼ぶ
 node qa/run.mjs   # 部品・新作が載るか・控え・320px・44px・コントラスト。結果は qa-report/report.md
 ```
 

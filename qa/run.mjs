@@ -56,7 +56,8 @@ const repos = [...snap.map((x) => `${x.id} game`), `${NEW.id} game`, "akashi-lan
 const table = "# x\n### ゲーム\n\n| プロジェクト | 分野 |\n| --- | --- |\n" + [...snap.map((x) => `| ${x.id}（${x.title}） | 学習ゲーム（${x.field}） | a |`), `| ${NEW.id}（${NEW.title}） | ${NEW.field} | a |`].join("\n") + "\n### 次\n";
 
 const { chromium } = await import("playwright");
-const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const exe = process.env.CHROMIUM_PATH || process.env.PW_CHROMIUM; // scripts/setup.sh が CHROMIUM_PATH を渡す（PW_CHROMIUM は前からの名前）
+const browser = await chromium.launch(exe ? { executablePath: exe } : {});
 async function open(live, width = 1024, hash = "") {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   const errors = [];
