@@ -52,7 +52,7 @@ const base = `http://127.0.0.1:${server.address().port}/games/`;
 
 // 最新の一覧の形（控え＋新作1本。新作は map に無いので分野の言葉でお金・税金に入るはず）
 const NEW = { id: "zz-shinsaku", title: "新作テスト", field: "学習ゲーム（くらし・住民税）" };
-const repos = [...snap.map((x) => `${x.id} game`), `${NEW.id} game`, "tenbin app"].join("\n") + "\n";
+const repos = [...snap.map((x) => `${x.id} game`), `${NEW.id} game`, "akashi-lang app"].join("\n") + "\n";
 const table = "# x\n### ゲーム\n\n| プロジェクト | 分野 |\n| --- | --- |\n" + [...snap.map((x) => `| ${x.id}（${x.title}） | 学習ゲーム（${x.field}） | a |`), `| ${NEW.id}（${NEW.title}） | ${NEW.field} | a |`].join("\n") + "\n### 次\n";
 
 const { chromium } = await import("playwright");
