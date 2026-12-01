@@ -20,3 +20,4 @@ node qa/run.mjs   # 部品・新作が載るか・控え・320px・44px・コン
 
 - 画面や部品を直したら `qa/run.mjs` に検査も足す。
 - PR の作り方・マージは shared-workflows の `routines/pr.md`、全体のきまりは `routines/common.md`。
+- PR の QA と Secret scan（と動いたときの Setup check）が ✅ になると `automerge.yml` が自動で squash マージする（2026-12-01〜）。止めたいときは下書きにするか、ラベル「自動マージしない」を付ける。
