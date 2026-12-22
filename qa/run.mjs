@@ -40,6 +40,22 @@ check("今日の1本は日付で決まり、同じ日は同じ", todayPick(snap,
 check("日付は日本の日付（UTC 15時は次の日）", dayKey(new Date("2026-11-21T15:00:00Z")) === "2026-11-22");
 check("検索はひらがな・カタカナ・ジャンルで絞れる", search([{ id: "a", title: "ピクトグラム", field: "", genre: "x" }], "ぴくと", "all").length === 1 && search([{ id: "a", title: "ピクト", field: "", genre: "x" }], "", "y").length === 0);
 
+// ---- 1b. いまの shared-workflows の一覧（読めたときだけ）----
+// 新作が「その他」に落ちたまま載り続けた（2026-12-22：15本が map にも控えにも無く、iken-map・kuji-kaigi・jusho-kakuzuke が「その他」だった）。
+// 最新の repos.txt が読めたら、全部のゲームが map にあり控えにも載っていることを見る（直す所は genres.json の map に1行と node scripts/snapshot.mjs）。読めないときは飛ばす。
+try {
+  const r = await fetch(SRC.repos, { signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(String(r.status));
+  const live = parseRepos(await r.text());
+  if (live.length < 100) throw new Error("少なすぎる");
+  const lack = live.filter((id) => !g.map[id]);
+  const lackSnap = live.filter((id) => !snap.some((x) => x.id === id));
+  check("いまの全ゲームが genres.json の map にある（無ければ1行足す）", lack.length === 0, lack.join(","));
+  check("いまの全ゲームが控え games.json にある（node scripts/snapshot.mjs ../shared-workflows で作り直す）", lackSnap.length === 0, lackSnap.join(","));
+} catch (e) {
+  console.log(`（最新の一覧を読めないので、map の抜け検査は飛ばす: ${e.message}）`);
+}
+
 // ---- 2. ブラウザ ----
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 const server = createServer((req, res) => {
